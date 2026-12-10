@@ -180,8 +180,7 @@ class FullscreenApp:
             if event.type == pygame.QUIT:
                 self.quit_app()
             if event.type == pygame.VIDEORESIZE and not self.fullscreen:
-                self.windowed_size = event.size
-                self.screen = pygame.display.set_mode(self.windowed_size, pygame.RESIZABLE)
+                self.windowed_size = self.screen.get_size()
             elif event.type == pygame.KEYDOWN:
                 modifiers = pygame.key.get_mods()
                 if event.key == pygame.K_q or (event.key == pygame.K_c and modifiers & pygame.KMOD_CTRL):
